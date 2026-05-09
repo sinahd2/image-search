@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Search</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    form {
+      width: 100%;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #333;
+      border-radius: 8px;
+      background: #1a1a1a;
+      color: #f0f0f0;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="search"]:focus {
+      border-color: #4f8ef7;
+    }
+
+    button {
+      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 8px;
+      background: #4f8ef7;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #3a7de0;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Image Search</h1>
+
+    <form id="search-form">
+      <input
+        type="search"
+        id="query"
+        placeholder="Search for images..."
+        autofocus
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+
+    <nav>
+      <a href="https://x.com" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://sinahd.co" target="_blank" rel="noopener">sinahd.co</a>
+    </nav>
+  </div>
+
+  <script>
+    document.getElementById("search-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const q = document.getElementById("query").value.trim();
+      if (q) {
+        window.open(
+          "https://www.google.com/search?q=" + encodeURIComponent(q) + "&tbm=isch",
+          "_blank",
+          "noopener"
+        );
+      }
+    });
+  </script>
+</body>
+</html>
